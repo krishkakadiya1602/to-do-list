@@ -1,0 +1,48 @@
+tasks = []
+
+while True:
+  print("\n====TO DO LIST====")
+  print("1. add task")
+  print("2. view task")
+  print("3. complete task")
+  print("4. delete task")
+  print("5. exit")
+
+  choice = input("enter your choice: ")
+
+  if choice == "1":
+    task = input("enter your choice: ")
+    tasks.append({"task" : task, "completed" : False})
+    print("task added successfully!")
+
+  elif choice == "2":
+    print("\n your tasks: ")
+    if not tasks:
+      print("no task avilable")
+    else:
+      for i, task in enumerate(tasks, start = 1):
+        status = "completed" if task["completed"] else "pending"
+        print(f"{i}. {task ['task']} - {status}")
+
+  elif choice == "3":
+    num = int(input("enter task number to complete: "))
+    if 1 <= num <= len(tasks):
+      tasks[num - 1]["completed"] = True
+      print("task completed!")
+    else:
+      print("invalid task number.")
+
+  elif choice == "4":
+    num = int(input("enter task number to delete: "))
+    if 1 <= num <= len (tasks):
+      tasks.pop(num - 1)
+      print("task deleted!")
+    else:
+      print("invalid task number.")
+
+  elif choice == "5":
+    print("thankyou! goodbye.")
+    break
+
+  else:
+      print("invalid choice. try again.")
